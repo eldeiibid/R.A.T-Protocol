@@ -4,6 +4,9 @@ export class PauseScene extends Phaser.Scene {
     constructor() {
         super('PauseScene');
     }
+    preload() {
+        this.load.audio('MenuClick', 'assets/audio/SFX/menuclick.mp3');
+    }
 
     create() {
         this.add.rectangle(400, 300, 800, 600, 0x000000, 0.8);
@@ -15,6 +18,7 @@ export class PauseScene extends Phaser.Scene {
             .on('pointerover', () => resumeBtn.setStyle({ color: '#ffff00' }))
             .on('pointerout', () => resumeBtn.setStyle({ color: '#00ff00' }))
             .on('pointerdown', () => {
+                this.sound.play('MenuClick');
                 this.scene.stop();
                 this.scene.resume('GameScene');
             });
@@ -24,6 +28,7 @@ export class PauseScene extends Phaser.Scene {
             .on('pointerover', () => menuBtn.setStyle({ color: '#ffff00' }))
             .on('pointerout', () => menuBtn.setStyle({ color: '#00ff00' }))
             .on('pointerdown', () => {
+                this.sound.play('MenuClick');
                 this.scene.stop('GameScene');
                 this.scene.start('MenuScene');
             });
@@ -32,6 +37,7 @@ export class PauseScene extends Phaser.Scene {
             .on('pointerover', () => GuideBtn.setStyle({ color: '#ffff00' }))
             .on('pointerout', () => GuideBtn.setStyle({ color: '#00ff00' }))
             .on('pointerdown', () => {
+                this.sound.play('MenuClick');
                 this.scene.stop();
                 this.scene.start('GuideScene');
             });

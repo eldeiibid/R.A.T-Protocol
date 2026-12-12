@@ -8,6 +8,7 @@ export class MenuScene extends Phaser.Scene {
         this.load.image('logo', 'assets/images/logo.png');
         this.load.image('Local', 'assets/images/uiButtonStart.png');
         this.load.image('Credits', 'assets/images/uiButtonCredits.png');
+        this.load.audio('MenuClick', 'assets/audio/SFX/menuclick.mp3');
     }
 
     create() {
@@ -19,7 +20,11 @@ export class MenuScene extends Phaser.Scene {
             .setScale(0.3)
             //.on('pointerover', () => localBtn.setTint(0xffff00))
             //.on('pointerout', () => localBtn.setStyle({ color: 'red' }))
-            .on('pointerdown', () => this.scene.start('GameScene', {levelIndex: 0}));
+            .on('pointerdown', () => {
+                this.sound.play('MenuClick');
+                this.scene.start('GameScene', {levelIndex: 0});
+            }
+            );
 
         /*const localBtn = this.add.text(400, 320, 'Local Play', {
             fontSize: '32px',
@@ -35,7 +40,11 @@ export class MenuScene extends Phaser.Scene {
             .setScale(0.3)
             //.on('pointerover', () => localBtn.setTint(0xffff00))
             //.on('pointerout', () => localBtn.setStyle({ color: 'red' }))
-            .on('pointerdown', () => this.scene.start('CreditScene'));
+            .on('pointerdown', () => {
+                this.sound.play('MenuClick');
+                this.scene.start('CreditScene');
+            }
+            );
         /*const creditBtn = this.add.text(400, 400, 'Credits', {
             fontSize: '32px',
             color: 'red'

@@ -11,6 +11,9 @@ const config = {
     type: Phaser.AUTO,      // WebGL if available; otherwise, Canvas
     width: 800,
     height: 600,
+    audio: {
+        //disableWeAudio: true,
+    },
     physics: {
         default: 'arcade',
         arcade: {

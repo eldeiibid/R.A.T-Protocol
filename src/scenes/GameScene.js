@@ -54,8 +54,15 @@ export class GameScene extends Phaser.Scene {
         // Load Tile map from file
         this.load.tilemapTiledJSON(this.fileName, `assets/maps/${this.fileName}.json`);
 
-        // Hit sound
-        this.load.audio('hit', 'assets/audio/hit.mp3');
+        // Laod sounds
+        this.load.audio('MeleeAttack', 'assets/audio/SFX/melepegar.mp3', { instances: 4 });
+        this.load.audio('MeleeHit', 'assets/audio/SFX/meleimpacto.mp3');
+        //this.load.audio('RangedAttack', 'assets/audio/SFX/.mp3');
+        this.load.audio('EnemyDamaged', 'assets/audio/SFX/enemigorecibedaño.mp3');
+        this.load.audio('EnemyDied', 'assets/audio/SFX/enemigosmorir.mp3');
+        this.load.audio('HealthCure', 'assets/audio/SFX/jugadorcurarvida.mp3');
+        this.load.audio('ArmourCure', 'assets/audio/SFX/jugadorcurarescudo.mp3');
+
 
         // Background music
         this.load.audio('music', 'assets/audio/music.mp3');

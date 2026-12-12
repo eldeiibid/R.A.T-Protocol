@@ -27,6 +27,7 @@ export class projectileHitBox extends damageHitBox{
             (b, e) => {
                 const enemy = e.getData('enemy');
                 enemy.takeDamage(this.damage);
+                this.scene.sound.play('MeleeHit');
                 this.destroy();
             }
         );

@@ -165,9 +165,18 @@ export class Enemy {
             if (this.sprite && this.sprite.active) this.sprite.clearTint();
             this.flashTimer = null;
         });
+        var hurtSFX = this.scene.sound.add('EnemyDamaged');
+        if(Phaser.Math.Between(1, 100) <= 50 && !hurtSFX.isPlaying){
+            hurtSFX.setDetune(Phaser.Math.Between(-250, 250));
+            hurtSFX.play();
+        }
     }
 
     die() {
+        var dieSFX = this.scene.sound.add('EnemyDied');
+        dieSFX.setDetune(Phaser.Math.Between(-250, 250));
+        if (!dieSFX.isPlaying)
+        dieSFX.play()
         this.isAlive = false;
         this.sprite.body.enable = false;
         this.sprite.setActive(false);

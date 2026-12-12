@@ -77,15 +77,18 @@ export class MeleePlayer extends Player {
             // y podra mirar de forma perpendicular
         }
         
-        const canCureFriend = ((this.scene.player1.health < this.scene.player1.wounds * 25) && this.hasItem('medPack'))
-        || ((this.scene.player1.armour < this.scene.player1.maxArmour) && this.hasItem('armourPiece'))
-        || (this.scene.player1.lifeState === 'Downed');
+        var otherPlayer = this.scene.player1;
+
+        const canCureFriend = ((otherPlayer.health < otherPlayer.wounds * 25) && this.hasItem('medPack'))
+        || ((otherPlayer.armour < otherPlayer.maxArmour) && this.hasItem('armourPiece'))
+        || (otherPlayer.lifeState === 'Downed');
         if(this.key.healOther.isDown && this.touchingFriend
             && canCureFriend && (this.actionState === 'Idle' || this.actionState === 'HealingOther')){
             this.sprite.setVelocity(0,0);
             this.healFriendProgress -= delta;
+
             if(this.healFriendProgress < 0){
-                super.cureFriend(this.scene.player1);
+                super.cureFriend(otherPlayer);
                 this.healFriendProgress = 1500;
             }
         } else{
@@ -102,6 +105,7 @@ export class MeleePlayer extends Player {
             && canCureSelf && (this.actionState === 'Idle' || this.actionState === 'HealingSelf')){
             this.sprite.setVelocity(0,0);
             this.healSelfProgress -= delta;
+
             if(this.healSelfProgress < 0){
                 super.cureSelf();
                 this.healSelfProgress = 2500;
@@ -130,6 +134,7 @@ export class MeleePlayer extends Player {
                 this,
                 dir
             );
+            this.scene.sound.play('MeleeAttack');
             this.cooldown = this.cooldownZero;
         }
     }

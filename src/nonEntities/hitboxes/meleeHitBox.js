@@ -11,16 +11,21 @@ export class meleeHitBox extends damageHitBox{
 
         this.sprite.body.setAllowGravity(false);
         this.sprite.body.setImmovable(true);
-        this.damage = 5;
+        const enemiesHit = [];
+        this.damage = 20;
 
+        var sfx = this.scene.sound.add('MeleeHit');
         scene.physics.add.overlap(
             this.sprite,
             scene.enemyGroup,
             (b, e) => {
                 const enemy = e.getData('enemy');
-                //this.damage -= 
-                enemy.takeDamage(this.damage);
-
+                if(!enemiesHit.includes(enemy)){
+                    enemiesHit.push(enemy);
+                    //if (!sfx.isPlaying) 
+                    //sfx.play();
+                    enemy.takeDamage(this.damage);
+                }
             }
         );
     }

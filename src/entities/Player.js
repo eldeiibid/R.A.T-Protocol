@@ -38,6 +38,9 @@ export class Player {
             healSelf: controls.healSelf,
             healOther: controls.healOther
         });
+
+        this.healthSFX = this.scene.sound.add('HealthCure');
+        this.armourSFX = this.scene.sound.add('ArmourCure');
     }
 
     update(delta) {
@@ -90,10 +93,16 @@ export class Player {
             this.health = Math.min(this.health + 25, this.wounds * 25);
             this.removeItem('medPack');
             console.log(this.id + ' tiene: ' + this.health + ' de vida');
+            if(!this.healthSFX.isPlaying){
+                    this.healthSFX.play();
+            }
         } else if(this.armour < this.maxArmour && this.hasItem('armourPiece')){
             this.armour = Math.min(this.armour + 25, this.maxArmour);
             this.removeItem('armourPiece');
             console.log(this.id + ' tiene ' + this.armour + ' de armor');
+            if(!this.armourSFX.isPlaying){
+                    this.armourSFX.play();
+            }
         }
     }
     cureFriend(player){        
@@ -108,10 +117,16 @@ export class Player {
             player.health = Math.min(player.health + 25, player.wounds * 25);
             this.removeItem('medPack');
             console.log(this.id + ' ha curado a ' + player.id);
+            if(!this.healthSFX.isPlaying){
+                    this.healthSFX.play();
+            }
         } else if(player.armour < player.maxArmour && this.hasItem('armourPiece')){
             player.armour = Math.min(player.armour + 25, player.maxArmour);
             this.removeItem('armourPiece');
             console.log(this.id + ' ha dado armor a ' + player.id);
+            if(!this.armourSFX.isPlaying){
+                    this.armourSFX.play();
+            }
         }
     }
 
