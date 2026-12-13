@@ -83,7 +83,7 @@ export class Player {
     lookAt(x, y){
         let deltaX = x - this.sprite.x;
         let deltaY = y - this.sprite.y;
-
+        
         let alpha = Math.atan2(deltaY, deltaX);
         this.sprite.rotation = alpha;
     }

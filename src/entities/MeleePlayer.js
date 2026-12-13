@@ -50,6 +50,34 @@ export class MeleePlayer extends Player {
     handleInput(delta){
         
         if(this.actionState === 'Idle'){
+            // Al atacar se le da el angulo (en radianes) al que tiene que atacar
+            if(this.key.attackUp.isDown && this.key.attackLeft.isDown){
+                this.fire(5*Math.PI/4);
+            }
+            if(this.key.attackUp.isDown && this.key.attackRight.isDown){
+                this.fire(3*Math.PI/4);
+            }
+            if(this.key.attackDown.isDown && this.key.attackLeft.isDown){
+                this.fire(7*Math.PI/4);
+            }
+            if(this.key.attackDown.isDown && this.key.attackRight.isDown){
+                this.fire(Math.PI/4);
+            }
+            if(this.key.attackUp.isDown){
+                this.fire(Math.PI);
+            }
+            if(this.key.attackDown.isDown){
+                this.fire(0);
+            }
+            if(this.key.attackLeft.isDown){
+                this.fire(3*Math.PI/2);
+            }
+            if(this.key.attackRight.isDown){
+                this.fire(Math.PI / 2);
+            }
+
+            /*
+            // FORMA ANTERIOR DE ATACAR, YA NO SE USA SE PUEDE QUITAR SI ESTA NUEVA ES LA DEFINITIVA
             //al presionar una tecla hara que mire hacia lookX y lookY
             // lookX y lookY empiezan como la misma posicion del jugador
             let lookX = this.sprite.x;
@@ -75,6 +103,7 @@ export class MeleePlayer extends Player {
             }
             //al llamar siempre a lookAt(lookX, lookY) si presiona dos teclas cambiaran ambos lookX y lookY
             // y podra mirar de forma perpendicular
+            */
         }
         
         var otherPlayer = this.scene.player1;
@@ -123,12 +152,16 @@ export class MeleePlayer extends Player {
         }
     }
 
-    fire(x, y){
+    fire(alpha){
+        // Combierte el angulo en un vector de modulo 30 que apunta hacia donde tiene que aparecer el ataque
+        // Nota: este vector es respecto el eje de coordenadas, si le quitasemos el this.sprite seria respecto el sprite
+        // pero de esta manera la hitbox aparece donde debe
         let dir = {
-            x: x,
-            y: y
+            x: (Math.sin(alpha)*30 + this.sprite.x),
+            y: (Math.cos(alpha)*30 + this.sprite.y)
         };
         if(this.cooldown <= 0){
+            super.lookAt(dir.x, dir.y);
             new meleeHitBox(
                 this.scene,
                 this,
